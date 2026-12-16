@@ -6,6 +6,9 @@
 constexpr int SERVO_PIN = D5;
 constexpr int RELAY_PIN = D6;
 
+// Host Name
+constexpr char HOSTNAME[] = "flatflap";
+
 // User-configurable settings and defaults
 struct ControllerConfig {
     int openPosition = 0;

@@ -22,6 +22,8 @@ bool moving = false;
 
 unsigned long lastStepTime = 0;
 
+void moveCover(int position);
+void writeServoPosition(int position);
 
 // --------------------------------------------------
 // API responses
@@ -66,6 +68,26 @@ bool requireAuthentication() {
 // Cover control
 // --------------------------------------------------
 
+void handleClose() {
+    moveCover(activeConfig.closePosition);
+    sendResponse("Close command accepted");
+}
+
+
+void handleOpen() {
+    moveCover(activeConfig.openPosition);
+    sendResponse("Open command accepted");
+}
+
+
+void handleStop() {
+    moving = false;
+    targetPosition = currentPosition;
+
+    sendResponse("Cover stopped");
+}
+
+
 void moveCover(int position) {
     targetPosition = position;
     moving = (currentPosition != targetPosition);
@@ -93,7 +115,7 @@ void updateCover() {
         currentPosition--;
     }
 
-    flap.write(currentPosition);
+    writeServoPosition(currentPosition);
 
     if (currentPosition == targetPosition) {
         moving = false;
@@ -109,23 +131,10 @@ void updateCover() {
 }
 
 
-void handleOpen() {
-    moveCover(activeConfig.openPosition);
-    sendResponse("Open command accepted");
-}
-
-
-void handleClose() {
-    moveCover(activeConfig.closePosition);
-    sendResponse("Close command accepted");
-}
-
-
-void handleStop() {
-    moving = false;
-    targetPosition = currentPosition;
-
-    sendResponse("Cover stopped");
+void writeServoPosition(int position) {
+    flap.write(activeConfig.reverseDirection
+        ? 180 - position
+        : position);
 }
 
 
@@ -328,7 +337,7 @@ void setup() {
         activeConfig.servoMaxUs
     );
 
-    flap.write(activeConfig.closePosition);
+    writeServoPosition(activeConfig.closePosition);
 
     currentPosition = activeConfig.closePosition;
     targetPosition = activeConfig.closePosition;
@@ -339,7 +348,7 @@ void setup() {
 
     // Connect to Wi-Fi
     WiFi.mode(WIFI_STA);
-    WiFi.hostname("flatflap");
+    WiFi.hostname(HOSTNAME);
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
     Serial.print("Connecting to Wi-Fi");
