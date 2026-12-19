@@ -63,7 +63,7 @@ The original implementation was developed for a Stellarvue SV80ST refractor.
 
 The [`3D Files`](3D%20Files) directory contains ready-to-print STL files **and the OpenSCAD source files** used to generate them:
 
-- [`3D Files/FlatFlap`](3D%20Files/FlatFlap) — sample STL parts sized for the **Stellarvue SV80ST**, plus [`SCAD_FlatFlap_V2_Beta_01.scad`](3D%20Files/FlatFlap/SCAD_FlatFlap_V2_Beta_01.scad) for customizing the mounting ring, cover, arms, and related parts.
+- [`3D Files/FlatFlap`](3D%20Files/FlatFlap) — sample STL parts sized for the **Stellarvue SV80ST**, plus [`SCAD_FlatFlap_V2_Beta_01.scad`](3D%20Files/FlatFlap/SCAD_FlatFlap_V2_Beta_01.scad) for customizing the mounting ring, cover, arms, and related parts.  The design should permit sizes down to ~70mm, and a maximum size limited only by your printer's build volume.
 - [`3D Files/Enclosure`](3D%20Files/Enclosure) — sample controller enclosure and lid STLs sized for the components used in this build, plus [`FlatFlap_V2_Controller_Enclosure_rev2.scad`](3D%20Files/Enclosure/FlatFlap_V2_Controller_Enclosure_rev2.scad) for customizing the enclosure.
 
 If your telescope or controller hardware differs from the sample build, open the corresponding `.scad` file in [OpenSCAD](https://openscad.org/), adjust the available parameters to suit your dimensions, render the parts, and export new STLs for printing. The supplied STL files are examples, not the only supported dimensions.
