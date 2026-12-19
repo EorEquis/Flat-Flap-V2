@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FlatFlap V2 - Configuration</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/config.js" defer></script>
+</head>
+
+<body>
+
+    <h1>FlatFlap V2</h1>
+    <div class="subtitle">TriStar Observatory - Configuration</div>
+
+    <div class="section">
+        <h2>Servo Configuration</h2>
+
+        <form id="configForm">
+
+            <div class="field">
+                <label for="openPosition">Open Position (°)</label>
+                <input type="number" id="openPosition"
+                       name="openPosition" min="0" max="180" required>
+                <small>Servo angle corresponding to the fully open cover.</small>
+            </div>
+
+            <div class="field">
+                <label for="closePosition">Close Position (°)</label>
+                <input type="number" id="closePosition"
+                       name="closePosition" min="0" max="180" required>
+                <small>Servo angle corresponding to the fully closed cover.</small>
+            </div>
+
+            <div class="field">
+                <label for="servoMinUs">Servo Min (µs)</label>
+                <input type="number" id="servoMinUs"
+                       name="servoMinUs" min="400" max="1500" required>
+                <small>Minimum servo pulse width. Default: 544 µs.</small>
+            </div>
+
+            <div class="field">
+                <label for="servoMaxUs">Servo Max (µs)</label>
+                <input type="number" id="servoMaxUs"
+                       name="servoMaxUs" min="1500" max="2600" required>
+                <small>Maximum servo pulse width. Default: 2400 µs.</small>
+            </div>
+
+            <div class="field">
+                <label for="stepInterval">Step Interval (ms)</label>
+                <input type="number" id="stepInterval"
+                       name="stepInterval" min="1" max="1000" required>
+                <small>Delay between one-degree steps. Higher values produce slower movement. Default: 15 ms.</small>
+            </div>
+
+            <div class="field">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="reverseDirection"
+                           name="reverseDirection">
+                    Reverse Servo Direction
+                </label>
+                <small>Invert the servo angle mapping. Reserved for future implementation.</small>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" id="saveButton" disabled>
+                    Save Configuration
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="section">
+        <h2>Configuration Status</h2>
+        <div id="status">Loading configuration...</div>
+    </div>
+
+    <div class="navigation">
+        <a href="/">Return to Control Panel</a>
+    </div>
+
+</body>
+</html>
