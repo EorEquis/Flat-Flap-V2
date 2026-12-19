@@ -6,3 +6,8 @@
 *.code-workspace
 # Local credentials
 secrets.h
+
+.vscode/
+test/
+lib/
+include/README
