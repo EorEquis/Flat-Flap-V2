@@ -155,6 +155,35 @@ void handlePanelOff() {
 
 
 // --------------------------------------------------
+// Controller status
+// --------------------------------------------------
+
+void handleStatus() {
+    // Report movement-loop state, not measured servo position.
+    const char* coverState = "unknown";
+
+    if (moving) {
+        coverState = "moving";
+    } else if (currentPosition == activeConfig.openPosition) {
+        coverState = "open";
+    } else if (currentPosition == activeConfig.closePosition) {
+        coverState = "closed";
+    }
+
+    bool panelOn = digitalRead(RELAY_PIN) == HIGH;
+
+    String response = "{\"success\":true,\"cover\":{\"state\":\"";
+    response += coverState;
+    response += "\"},\"panel\":{\"on\":";
+    response += panelOn ? "true" : "false";
+    response += "}}";
+
+    server.sendHeader("Cache-Control", "no-store");
+    server.send(200, "application/json", response);
+}
+
+
+// --------------------------------------------------
 // Configuration API
 // --------------------------------------------------
 
@@ -362,6 +391,9 @@ void setup() {
     Serial.println("Wi-Fi connected");
     Serial.print("IP address: ");
     Serial.println(WiFi.localIP());
+
+    // Controller status endpoint
+    server.on("/api/status", HTTP_GET, handleStatus);
 
     // Cover API endpoints
     server.on("/api/cover/open", HTTP_POST, handleOpen);
